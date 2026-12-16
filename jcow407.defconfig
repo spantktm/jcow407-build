@@ -9,7 +9,7 @@ CONFIG_TARGET_airoha_en7528_DEVICE_jiofiber_jcow407=y
 # the EN7571 optical frontend and the EN7528 net/airoha Ethernet driver.
 CONFIG_DEVEL=y
 CONFIG_KERNEL_GIT_CLONE_URI="https://sirherobrine23.com.br/airoha/kernel.git"
-CONFIG_KERNEL_GIT_REF="airoha_all"
+CONFIG_KERNEL_GIT_REF="eecaf9f8bb5a63ecd9a0874160cbd400ebfdc5e1"
 
 # Image Configuration
 CONFIG_IMAGEOPT=y
