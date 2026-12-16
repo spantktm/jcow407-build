@@ -1,0 +1,26 @@
+#!/bin/sh
+
+[ "$(cat /tmp/sysinfo/board_name)" = "jiofiber,jcow407" ] || exit 0
+
+[ -s /etc/config/wireless ] || wifi config
+[ -s /etc/config/wireless ] || exit 1
+
+KEY="$(cat /etc/jcow-wifi-key)" || exit 1
+[ "${#KEY}" -ge 8 ] || exit 1
+
+uci set wireless.radio0.disabled='0'
+uci set wireless.radio1.disabled='0'
+
+uci set wireless.default_radio0.disabled='0'
+uci set wireless.default_radio0.ssid='Jiomobi 2g'
+uci set wireless.default_radio0.encryption='psk2'
+uci set wireless.default_radio0.key="$KEY"
+
+uci set wireless.default_radio1.disabled='0'
+uci set wireless.default_radio1.ssid='Jiomobi 5g'
+uci set wireless.default_radio1.encryption='psk2'
+uci set wireless.default_radio1.key="$KEY"
+
+uci commit wireless || exit 1
+rm -f /etc/jcow-wifi-key
+exit 0
