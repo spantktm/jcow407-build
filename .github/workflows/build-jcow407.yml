@@ -53,6 +53,7 @@ jobs:
 
       - name: Verify source revision
         run: |
+          git config --global --add safe.directory "$PWD"
           git rev-parse --is-inside-work-tree
           git log -1 --oneline
           REV="$(./scripts/getver.sh)"
